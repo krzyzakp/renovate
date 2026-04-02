@@ -453,6 +453,7 @@ export interface RenovateConfig
 
   constraints?: Record<string, string>;
   skipInstalls?: boolean | null;
+  skipLocalChart?: boolean | true;
 
   constraintsFiltering?: ConstraintsFilter;
 

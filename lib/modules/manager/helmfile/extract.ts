@@ -80,10 +80,12 @@ export async function extractPackageFile(
         ) {
           needKustomize = true;
         }
-        deps.push({
-          depName: dep.name,
-          skipReason: 'local-chart',
-        });
+        if (!config.skipLocalChart){
+          deps.push({
+            depName: dep.name,
+            skipReason: 'local-chart',
+          });
+        }
         continue;
       }
 

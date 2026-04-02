@@ -4735,6 +4735,10 @@ By default, Renovate will use the most efficient approach to updating package fi
 If this is set to false, then a full install of modules will be done.
 This is currently applicable to `npm` only, and only used in cases where bugs in `npm` result in incorrect lock files being updated.
 
+## skipLocalChart
+
+By default, Renovate will skip analyzing dependencies of local charts of helmfile. If you have a need to do it anyway and are aware, that local chart might break in unexpected way, you can set it to true. 
+
 ## statusCheckNames
 
 You can customize the name/context of status checks that Renovate adds to commits/branches/PRs.

@@ -28,6 +28,7 @@ export interface ExtractConfig extends CustomExtractConfig {
   npmrc?: string;
   npmrcMerge?: boolean;
   skipInstalls?: boolean | null;
+  skipLocalChart?: boolean;
   repository?: string;
   currentDigest?: string;
   newDigest?: string;

@@ -198,7 +198,7 @@ function resolveResourceManifest(
             datasource: HelmDatasource.id,
           };
 
-          if (depName.startsWith('./')) {
+          if (depName.startsWith('./') && config.skipLocalChart) {
             dep.skipReason = 'local-chart';
             delete dep.datasource;
           } else {

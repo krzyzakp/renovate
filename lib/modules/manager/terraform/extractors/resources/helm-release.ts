@@ -56,7 +56,7 @@ export class HelmReleaseExtractor extends DependencyExtractor {
         // For oci charts, we remove the oci:// and use the docker datasource
         dep.depName = removeOCIPrefix(helmRelease.chart);
         this.processOCI(dep.depName, config, dep);
-      } else if (checkIfStringIsPath(helmRelease.chart)) {
+      } else if (checkIfStringIsPath(helmRelease.chart) && config.skipLocalChart) {
         dep.skipReason = 'local-chart';
       } else if (isNonEmptyString(helmRelease.repository)) {
         if (isOCIRegistry(helmRelease.repository)) {
